@@ -1,20 +1,52 @@
 import socket
 
-def scanner(host_name, port_list):
-    open_ports = []
-    ip = socket.gethostbyname(host_name)
-    print(f"Scanning {ip}")
-    for port in port_list:
-        print(f"[*] Looking for Port:{port}...")
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            s.settimeout(1.0)
-            if s.connect_ex((ip, port)) == 0:
-                print(f"Port {port} is Open")
-                open_ports.append(port)
-    print("Scan Complete!")
+def scanner(host):
+    ip = socket.gethostbyname(host)
 
+    print(f"[*] Looking for Port:{port}...")
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(1.0)
+        if s.connect_ex((ip, port)) == 0:
+            print(f"Port {port} is Open")
 
-target = "testphp.vulnweb.com" #sample target
-p = [80, 443, 8080, 8443, 22, 23 ,3389, 5900, 21, 25, 587, 110, 995, 143, 993, 53, 135] #list of targets
+#target = "testphp.vulnweb.com" #sample target
+#p = [80, 443, 8080, 8443, 22, 23 ,3389, 5900, 21, 25, 587, 110, 995, 143, 993, 53, 135] #list of targets
 
-scanner(target, p)
+print("====================================================")
+target = input("Enter the Target Domain name or IP address:")
+while True:
+
+    print("====================================================")
+    print("                     PORT-KNOCK                    ")
+    print("____________________________________________________")
+    print("1. SCAN THE HOST FOR OPEN PORTS. ")
+    print("2. SEARCH FOR A SPECIFIC PORTS FOR THE HOST. ")
+    print("3. Exit")
+    ch = int(input("Enter your choice:"))
+    if ch == 1:
+        r = input("Enter the Range for the port scanning (else press enter for all 0 to 65535 ports):")
+        if r:
+            for port in range(int(r)+1):
+                scanner(target)
+            print("Scan Complete!")
+        else:
+            for port in range(65536):
+                scanner(target)
+            print("Scan Complete!")
+
+    elif ch == 2:
+        ports = []
+        while True:
+            try:
+                p = int(input("Enter port (to cancel inputing / when you are done) enter 'x' or any string:"))
+                ports.append(p)
+            except ValueError:
+                print("Your Entered Ports are - ", ports)
+                break
+
+        for port in ports:
+            scanner(target)
+
+    elif ch == 3:
+        print("Breaking the loop.... Exiting")
+        break
