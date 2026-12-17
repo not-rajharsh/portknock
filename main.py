@@ -1,11 +1,8 @@
 import socket
-import os
 
-def clear():
-    os.system('cls')
-
-def scanner(ip, port_list):
+def scanner(host_name, port_list):
     open_ports = []
+    ip = socket.gethostbyname(host_name)
     print(f"Scanning {ip}")
     for port in port_list:
         print(f"[*] Looking for Port:{port}...")
@@ -15,9 +12,6 @@ def scanner(ip, port_list):
                 print(f"Port {port} is Open")
                 open_ports.append(port)
     print("Scan Complete!")
-    for i in open_ports:
-        print(f"Open Ports of '{ip}' is/are ", end='')
-        print(i, end=' ')
 
 
 target = "testphp.vulnweb.com" #sample target
