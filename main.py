@@ -5,7 +5,7 @@ def scanner(host):
 
     print(f"[*] Looking for Port:{port}...")
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.settimeout(1.0)
+        s.settimeout(0.5)
         if s.connect_ex((ip, port)) == 0:
             print(f"Port {port} is Open")
 
@@ -36,10 +36,12 @@ while True:
 
     elif ch == 2:
         ports = []
+        print("Enter port (to cancel inputing / when you are done) enter 'x' or any string:")
         while True:
             try:
-                p = int(input("Enter port (to cancel inputing / when you are done) enter 'x' or any string:"))
-                ports.append(p)
+                p = int(input("->"))
+                if p not in ports:
+                    ports.append(p)
             except ValueError:
                 print("Your Entered Ports are - ", ports)
                 break
