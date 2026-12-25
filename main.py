@@ -1,5 +1,9 @@
 import socket
 
+def recent(port):
+    with open("recents.txt", 'a') as fh:
+        fh.write(port)
+
 def scanner(host):
     ip = socket.gethostbyname(host)
 
@@ -13,9 +17,16 @@ def scanner(host):
 #p = [80, 443, 8080, 8443, 22, 23 ,3389, 5900, 21, 25, 587, 110, 995, 143, 993, 53, 135] #list of targets
 
 print("====================================================")
+with open('recents.txt', 'r') as fh:
+    recent_ips = fh.readlines()
+    print("Recently Used IPs...")
+    for i in recent_ips:
+        i = i.rstrip('\n')
+        print(i)
 target = input("Enter the Target Domain name or IP address:")
+temp = target + '\n'
+recent(temp)
 while True:
-
     print("====================================================")
     print("                     PORT-KNOCK                    ")
     print("____________________________________________________")
@@ -42,6 +53,7 @@ while True:
                 p = int(input("->"))
                 if p not in ports:
                     ports.append(p)
+
             except ValueError:
                 print("Your Entered Ports are - ", ports)
                 break
